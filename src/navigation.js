@@ -1,4 +1,4 @@
-import {qs, qsa, querySelectorByType, filterChildren, getParentByTagName} from "./utils/core";
+import {qs, qsa, querySelectorByType, filterChildren, findChildren, getParentByTagName} from "./utils/core";
 import Path from "./utils/path";
 
 /**
@@ -174,12 +174,13 @@ class Navigation {
 	 */
 	parseNavList(navListHtml, parent) {
 		const result = [];
+		const children = findChildren(navListHtml);
 
 		if (!navListHtml) return result;
-		if (!navListHtml.children) return result;
+		if (!children.length) return result;
 		
-		for (let i = 0; i < navListHtml.children.length; i++) {
-			const item = this.navItem(navListHtml.children[i], parent);
+		for (let i = 0; i < children.length; i++) {
+			const item = this.navItem(children[i], parent);
 
 			if (item) {
 				result.push(item);
