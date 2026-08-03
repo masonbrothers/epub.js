@@ -138,15 +138,15 @@ class Annotations {
 	 * @param {object} data Data to assign to annotation
 	 * @param {function} cb Callback after annotation is clicked
 	 */
-	mark (cfiRange, data, cb) {
-		return this.add("mark", cfiRange, data, cb);
+	mark (cfiRange, data, cb, className, styles) {
+		return this.add("mark", cfiRange, data, cb, className, styles);
 	}
 
 	/**
 	 * iterate over annotations in the store
 	 */
 	each () {
-		return this._annotations.forEach.apply(this._annotations, arguments);
+		return Object.values(this._annotations);
 	}
 
 	/**
@@ -237,8 +237,17 @@ class Annotation {
 	 * Update stored data
 	 * @param {object} data
 	 */
-	update (data) {
+	update (data = this.data, styles = {}) {
 		this.data = data;
+		this.styles = Object.assign({}, this.styles, styles);
+
+		if (this.mark && this.mark.attributes) {
+			["stroke", "stroke-opacity", "stroke-width", "fill", "fill-opacity", "mix-blend-mode"].forEach((key) => {
+				if (key in styles) {
+					this.mark.attributes[key] = styles[key];
+				}
+			});
+		}
 	}
 
 	/**
@@ -254,7 +263,7 @@ class Annotation {
 		} else if (type === "underline") {
 			result = view.underline(cfiRange, data, cb, className, styles);
 		} else if (type === "mark") {
-			result = view.mark(cfiRange, data, cb);
+			result = view.mark(cfiRange, data, cb, className, styles);
 		}
 
 		this.mark = result;
