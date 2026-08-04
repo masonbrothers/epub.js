@@ -88,6 +88,7 @@ class Rendition {
 		this.hooks.content.register(this.handleLinks.bind(this));
 		this.hooks.content.register(this.passEvents.bind(this));
 		this.hooks.content.register(this.adjustImages.bind(this));
+		this.hooks.content.register(this.disableScrollAnchoring.bind(this));
 
 		this.book.spine.hooks.content.register(this.injectIdentifier.bind(this));
 
@@ -476,8 +477,10 @@ class Rendition {
 			height: size.height
 		}, epubcfi);
 
-		if (this.location && this.location.start) {
-			this.display(epubcfi || this.location.start.cfi);
+		if (epubcfi) {
+			this.display(epubcfi);
+		} else if (this.location && this.location.start) {
+			this.display(this.location.start.cfi);
 		}
 
 	}
@@ -981,6 +984,22 @@ class Rendition {
 				resolve();
 			}, 1);
 		});
+	}
+
+	disableScrollAnchoring(contents) {
+		let doc = contents && contents.document;
+
+		if (!doc) {
+			return;
+		}
+
+		if (doc.documentElement && doc.documentElement.style) {
+			doc.documentElement.style.setProperty("overflow-anchor", "none", "important");
+		}
+
+		if (doc.body && doc.body.style) {
+			doc.body.style.setProperty("overflow-anchor", "none", "important");
+		}
 	}
 
 	/**

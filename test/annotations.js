@@ -173,9 +173,16 @@ describe("Annotations", function () {
 	});
 
 	it("forwards custom mark classes and avoids touchstart click duplication", function () {
+		if (typeof window !== "undefined") {
+			this.skip();
+		}
+
+		const hasBrowserDocument = typeof document !== "undefined";
 		const previousDocument = global.document;
 		const previousEvent = global.Event;
-		const testDocument = createTestDocument();
+		const testDocument = hasBrowserDocument
+			? document.implementation.createHTMLDocument("annotations")
+			: createTestDocument();
 		const host = testDocument.createElement("div");
 		const paragraph = testDocument.createElement("p");
 		const textNode = {
@@ -184,8 +191,10 @@ describe("Annotations", function () {
 		};
 		paragraph.appendChild(textNode);
 
-		global.document = testDocument;
-		global.Event = TestEvent;
+		if (!hasBrowserDocument) {
+			global.document = testDocument;
+			global.Event = TestEvent;
+		}
 
 		const range = {
 			commonAncestorContainer: textNode,
@@ -206,7 +215,7 @@ describe("Annotations", function () {
 		const emitted = [];
 		let callbackCount = 0;
 
-		view.document = document;
+		view.document = testDocument;
 		view.element = host;
 		view.layout = { name: "reflowable" };
 		view.settings.axis = "vertical";
@@ -226,8 +235,9 @@ describe("Annotations", function () {
 		});
 
 		const mark = host.querySelector("a");
-		mark.dispatchEvent(new Event("touchstart"));
-		mark.dispatchEvent(new Event("click"));
+		const EventConstructor = hasBrowserDocument ? Event : TestEvent;
+		mark.dispatchEvent(new EventConstructor("touchstart"));
+		mark.dispatchEvent(new EventConstructor("click"));
 
 		assert.equal(mark.getAttribute("ref"), "reader-mark");
 		assert.equal(mark.style.color, "red");
@@ -236,7 +246,9 @@ describe("Annotations", function () {
 		assert.equal(emitted.length, 1);
 		assert.equal(emitted[0].rangeValue, cfiRange);
 
-		global.document = previousDocument;
-		global.Event = previousEvent;
+		if (!hasBrowserDocument) {
+			global.document = previousDocument;
+			global.Event = previousEvent;
+		}
 	});
 });

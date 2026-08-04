@@ -54,3 +54,22 @@ Date: 2026-08-03
   - in-place underline style mutation after render,
   - `annotations.each()` returning live annotation objects,
   - custom mark refs/styles plus one-callback click behavior when both `touchstart` and `click` fire.
+
+## Evidence-led upstream fixes
+
+The maintained branch treats GitHub reports and patches as untrusted leads. Each
+item below was reproduced against the pinned source, implemented independently,
+and locked with a local regression before promotion.
+
+| Report | Maintained behavior | Regression |
+| --- | --- | --- |
+| [futurepress/epub.js#1408](https://github.com/futurepress/epub.js/issues/1408) and [#1416](https://github.com/futurepress/epub.js/issues/1416) | Disable browser scroll anchoring on the stage and loaded section documents so continuous/scrolled rendering does not fight the browser's automatic scroll compensation. | `test/rendition.js` |
+| [futurepress/epub.js#1410](https://github.com/futurepress/epub.js/pull/1410) | Normalize a leading `#` before both the TOC id lookup and recursive comparison. | `test/navigation.js` |
+| [futurepress/epub.js#1407](https://github.com/futurepress/epub.js/pull/1407) | Preserve one location for an empty or image-only section instead of silently omitting that section from progress calculations. | `test/locations.js`, `test/locations.react-native.js` |
+| [futurepress/epub.js#1385](https://github.com/futurepress/epub.js/pull/1385) | Carry an in-flight display target through a resize that occurs before the first location has been reported. | `test/default-manager.js` |
+| Local browser-suite regression | Generate each section's CFI base from the OPF spine `idref`; using the optional `itemref` `id` silently dropped CFI assertions from search results. | `test/section.js` |
+
+The scroll-anchoring change is necessary library coverage even though the
+current application reader uses the default paginated manager. Promotion still
+requires native Android reproduction of both continuous-scroll reports because
+DOM unit tests cannot emulate browser scroll anchoring.

@@ -11,7 +11,7 @@
   },
   "scripts": {
     "test": "karma start --single-run --browsers ChromeHeadlessNoSandbox",
-    "test:react-native": "mocha --require ./test/react-native/register.cjs test/navigation.js test/annotations.js",
+    "test:react-native": "mocha --require ./test/react-native/register.cjs test/navigation.js test/locations.react-native.js test/rendition.js test/default-manager.js test/annotations.js",
     "docs": "documentation build src/epub.js -f html -o documentation/html/",
     "docs:html": "documentation build src/epub.js -f html -o documentation/html/",
     "docs:md": "documentation build src/epub.js -f md -o documentation/md/API.md",

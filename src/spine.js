@@ -51,7 +51,7 @@ class Spine {
 			var spineItem;
 
 			item.index = index;
-			item.cfiBase = this.epubcfi.generateChapterComponent(this.spineNodeIndex, item.index, item.id);
+			item.cfiBase = this.epubcfi.generateChapterComponent(this.spineNodeIndex, item.index, item.idref);
 
 			if (item.href) {
 				item.url = resolver(item.href, true);

@@ -26,6 +26,23 @@ describe('Locations', function() {
 
 		});
 
+		it('keeps one location for image-only sections', function() {
+			var doc = core.parse(`
+				<html xmlns="http://www.w3.org/1999/xhtml">
+					<body>
+						<section>
+							<img src="cover.jpg" alt="Cover" />
+						</section>
+					</body>
+				</html>
+			`, "application/xhtml+xml");
+			var contents = doc.documentElement;
+
+			var locations = new Locations();
+			var result = locations.parse(contents, "/6/2[cover]", 100);
+			assert.equal(result.length, 1);
+		});
+
 	});
 
 });

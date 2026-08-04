@@ -238,7 +238,7 @@ class DefaultViewManager {
 		this.emit(EVENTS.MANAGERS.RESIZED, {
 			width: this._stageSize.width,
 			height: this._stageSize.height
-		}, epubcfi);
+		}, epubcfi || this.target);
 	}
 
 	createView(section, forceRight) {
@@ -269,6 +269,10 @@ class DefaultViewManager {
 		if (target === section.href || isNumber(target)) {
 			target = undefined;
 		}
+
+		// Keep the requested location until the first resulting scroll so a
+		// resize during initial rendering can restore the same target.
+		this.target = target;
 
 		// Check to make sure the section we want isn't already shown
 		var visible = this.views.find(section);
@@ -901,6 +905,7 @@ class DefaultViewManager {
 
 		this.scrollTop = scrollTop;
 		this.scrollLeft = scrollLeft;
+		this.target = undefined;
 
 		if(!this.ignore) {
 			this.emit(EVENTS.MANAGERS.SCROLL, {

@@ -17,6 +17,16 @@ module.exports = function(config) {
     // available frameworks: https://npmjs.org/browse/keyword/karma-adapter
     frameworks: ['mocha'],
 
+    // Keep Karma from auto-loading stale launchers that are present only for
+    // historical compatibility in the lockfile.
+    plugins: [
+      'karma-mocha',
+      'karma-mocha-reporter',
+      'karma-webpack',
+      'karma-sourcemap-loader',
+      'karma-chrome-launcher'
+    ],
+
 
     // list of files / patterns to load in the browser
     files: [

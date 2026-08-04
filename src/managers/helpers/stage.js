@@ -46,6 +46,7 @@ class Stage {
 		container.style.wordSpacing = "0";
 		container.style.lineHeight = "0";
 		container.style.verticalAlign = "top";
+		container.style.overflowAnchor = "none";
 		container.style.position = "relative";
 
 		if(axis === "horizontal") {
