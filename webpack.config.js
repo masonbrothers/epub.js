@@ -50,7 +50,6 @@ module.exports = {
 	devServer: {
 		host: hostname,
 		port: port,
-		inline: true,
 		headers: {
 			"Access-Control-Allow-Origin": "*",
 			"Access-Control-Allow-Methods": "GET,PUT,POST,DELETE",

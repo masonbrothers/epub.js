@@ -5,7 +5,8 @@ import * as core from '../src/utils/core';
 describe('Locations', function() {
 
 	describe('#parse', function() {
-		var chapter = require('./fixtures/locations.xhtml').default;
+		var chapterModule = require('./fixtures/locations.xhtml');
+		var chapter = chapterModule.default || chapterModule;
 
 		it('parse locations from a document', function() {			
 			var doc = core.parse(chapter, "application/xhtml+xml");

@@ -1,9 +1,18 @@
 let webpackConfig = require("./webpack.config.js");
+const webpack = require('webpack');
 webpackConfig.mode = "development";
 webpackConfig.externals = {};
+webpackConfig.resolve.fallback = {
+  ...webpackConfig.resolve.fallback,
+  assert: require.resolve('assert/'),
+  process: require.resolve('process/browser'),
+};
+webpackConfig.plugins.push(
+  new webpack.ProvidePlugin({ process: 'process/browser' })
+);
 webpackConfig.module.rules.push({
   test: /\.xhtml$/i,
-  use: 'raw-loader',
+  type: 'asset/source',
 });
 
 module.exports = function(config) {
